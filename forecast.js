@@ -184,6 +184,9 @@ button.click(function (e) {
             `);
         }
       }
+      let lat = data.city.coord.lat;
+      let lon = data.city.coord.lon;
+      updateMap(lat, lon);
     })
     .catch((err) => {
       let error = $("#err");
@@ -346,3 +349,7 @@ $(document).ready(function () {
     alert("Please allow access to your location.");
   }
 });
+function updateMap(lat, lon) {
+  const map = document.getElementById("weather-map");
+  map.src = `https://embed.windy.com/embed2.html?lat=${lat}&lon=${lon}&detailLat=${lat}&detailLon=${lon}&width=650&height=450&zoom=5&level=surface&overlay=wind&menu=&message=true&marker=true&calendar=24&pressure=true&type=map&location=coordinates&detail=&metricWind=default&metricTemp=default&radarRange=-1`;
+}
